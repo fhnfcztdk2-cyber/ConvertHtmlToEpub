@@ -15,7 +15,7 @@
     <section class="panel">
       <div class="eyebrow">On-device converter</div>
       <h1>HTML to EPUB</h1>
-      <p class="lede">Upload a self-contained HTML export, extract the article body, and download EPUB locally in Safari.</p>
+      <p class="lede">Upload a self-contained HTML export, extract the article body, and download EPUB locally in your browser.</p>
 
       <div class="status" id="status">Loading app...</div>
 
@@ -38,6 +38,11 @@
         <button id="convertBtn" class="primary" disabled>Convert to EPUB</button>
         <button id="clearBtn" class="secondary" type="button">Clear</button>
       </div>
+
+      <p class="attribution">
+        Uses <a href="https://github.com/mozilla/readability" target="_blank" rel="noopener noreferrer">Readability</a>
+        and <a href="https://pandoc.org/app/" target="_blank" rel="noopener noreferrer">Pandoc WebAssembly</a>.
+      </p>
 
       <pre id="log" class="log" aria-live="polite"></pre>
     </section>

@@ -34,7 +34,7 @@ async function cacheAsset(cache, asset) {
 
 async function staleWhileRevalidate(event, cache, request) {
   const cached = await cache.match(request, { ignoreSearch: true });
-  const update = fetch(request)
+  const update = fetch(request, { cache: 'no-store' })
     .then((response) => {
       if (response && response.ok) {
         return cache.put(request, response.clone()).then(() => response);
@@ -53,7 +53,7 @@ async function staleWhileRevalidate(event, cache, request) {
 
 async function networkFirst(cache, request) {
   try {
-    const fresh = await fetch(request);
+    const fresh = await fetch(request, { cache: 'no-store' });
     if (fresh && fresh.ok) {
       await cache.put(request, fresh.clone());
     }
