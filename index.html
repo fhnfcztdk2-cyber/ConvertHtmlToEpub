@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111827" />
+  <title>htmlToEpub</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./cache-manifest.js"></script>
+  <script src="./Readability.js"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <section class="panel">
+      <div class="eyebrow">On-device converter</div>
+      <h1>HTML to EPUB</h1>
+      <p class="lede">Upload a self-contained HTML export, extract the article body, and download EPUB locally in Safari.</p>
+
+      <div class="status" id="status">Loading app...</div>
+
+      <label class="field">
+        <span>HTML file</span>
+        <input id="fileInput" type="file" accept=".html,.htm,text/html" />
+      </label>
+
+      <label class="field">
+        <span>Title</span>
+        <input id="titleInput" type="text" placeholder="Article title" />
+      </label>
+
+      <label class="field">
+        <span>Author</span>
+        <input id="authorInput" type="text" placeholder="Author or publication" />
+      </label>
+
+      <div class="actions">
+        <button id="convertBtn" class="primary" disabled>Convert to EPUB</button>
+        <button id="clearBtn" class="secondary" type="button">Clear</button>
+      </div>
+
+      <pre id="log" class="log" aria-live="polite"></pre>
+    </section>
+  </main>
+</body>
+</html>
